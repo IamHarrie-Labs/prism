@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/images/bento.png" alt="Prism at a glance: the home page, the split into RISE and SAFER, the dashboard and the proof page" width="100%"></p>
+<p align="center"><img src="docs/images/home.png" alt="The Prism home page: one BEDROCK separated into a safer slice and an upside slice" width="100%"></p>
 
 <h1 align="center"><img src="web/public/icon.svg" alt="" width="34" align="center">&nbsp;Prism</h1>
 
 <p align="center">
   <b>Split a basket by risk.</b><br>
-  Lock one Montra composite and get two tokens back. One is safer. The other gets the upside.
+  Prism separates a Montra composite into two tokens, one with less risk and one with more of the upside.
 </p>
 
 <p align="center">
@@ -27,95 +27,101 @@
 
 ## Contents
 
-- [Why I built this](#why-i-built-this)
-- [How a split works](#how-a-split-works)
+- [The question](#the-question)
+- [A simple example](#a-simple-example)
 - [Look around in two minutes](#look-around-in-two-minutes)
-- [What you can do with a slice](#what-you-can-do-with-a-slice)
+- [What a slice makes possible](#what-a-slice-makes-possible)
 - [The life of a series](#the-life-of-a-series)
 - [How the closing price is found](#how-the-closing-price-is-found)
 - [Borrowing in one transaction](#borrowing-in-one-transaction)
 - [Architecture](#architecture)
 - [Live contracts](#live-contracts)
 - [Run it yourself](#run-it-yourself)
-- [What has been tested](#what-has-been-tested)
-- [What can go wrong](#what-can-go-wrong)
+- [What the tests tell us](#what-the-tests-tell-us)
+- [What we do not know](#what-we-do-not-know)
 - [Where things are](#where-things-are)
 
 ---
 
-## Why I built this
+## The question
 
-BEDROCK is a composite on Montra: one token with a basket of other tokens inside it. If you hold it, you hold all of its risk. Someone who wants a calmer position and someone who wants a bolder one are stuck buying the same thing.
+A composite is one token that holds several others. BEDROCK, for example, holds WHYPE, KNTQ and MONTRA. Anyone who owns it accepts the risk of the whole basket, and I think it is worth asking whether that has to be the case. Two people can believe in the same basket and still want very different amounts of risk from it.
 
-The usual way to get dollars out of a basket is to borrow against it. That brings a price feed that can be wrong and a liquidation that can hit you at the worst moment of a bad day.
+The usual answer is to borrow against the basket. Borrowing requires somebody to say what the basket is worth at every moment, so it depends on a price feed. It also requires a rule for what happens when that price falls, and that rule is liquidation. Both can fail, and they tend to fail on the days when people need them most.
 
-Prism cuts the basket in two and lets each half go to the person who wants it. Since the halves always add up to the basket, there is no loan to fall behind on and nothing to liquidate.
+Prism explores another possibility. Suppose we separate the basket into two parts and let each part be owned by the person who prefers it. The two parts together are still the whole basket. Nothing has been lent, so there is no debt that could be liquidated.
 
-## How a split works
+## A simple example
 
-Pick a fixed price and an end date. Say $8, with BEDROCK trading at $10.25. You lock one BEDROCK and receive one of each:
+Consider one BEDROCK, trading at about $10. We choose a fixed price of $8 and an end date, and we lock the basket. In return we receive two tokens:
 
 | Token | On the site | What it is owed |
 | --- | --- | --- |
-| **SAFER** | Safer slice | The first $8. If nobody pays $8 for the basket, it gets the basket. |
-| **RISE** | Upside slice | Anything above $8. It can also buy the basket for $8 at any point before the date. |
+| **SAFER** | Safer slice | The first $8 of value. If nobody pays $8 for the basket, it receives the basket itself. |
+| **RISE** | Upside slice | Whatever remains above $8. Before the end date, it may also buy the basket for $8. |
+
+What each one is worth in the end depends on a single number, the final price. Here are three possible outcomes:
 
 <p align="center"><img src="docs/diagrams/payout.png" alt="With a fixed price of $8: a basket ending at $14 pays SAFER $8 and RISE $6, one ending at $9 pays $8 and $1, one ending at $5 goes to SAFER and RISE gets nothing" width="820"></p>
 
-Both are ordinary ERC-20 tokens. You can send them, sell them, or put them inside another composite. While you hold a matching pair you can also rejoin them and take your basket back.
+The third outcome deserves attention. SAFER carries less risk than the basket, but it can still lose money.
+
+Both slices are ordinary ERC-20 tokens, so they can be sent, sold, or placed inside another composite. Because a matching pair is equivalent to the basket, anyone who holds both can recombine them at any time before the end date.
 
 ## Look around in two minutes
 
-You don't need a wallet for any of this.
+I would encourage you to check these claims yourself. None of the steps below needs a wallet.
 
-1. Open the [home page](https://useprism-app.vercel.app). The block at the top is one BEDROCK at today's price, cut at $8.
-2. Scroll to "One basket, four endings". It plays four prices and shows what each slice is paid.
-3. Open the [proof page](https://useprism-app.vercel.app/proof). Your browser asks Elysium what the contract owes and what it holds, and puts the two side by side.
+1. Open the [home page](https://useprism-app.vercel.app). The block at the top represents one BEDROCK at today's price, separated at $8.
+2. Scroll to "One basket, four endings". It shows how the final price decides what each slice receives.
+3. Open the [proof page](https://useprism-app.vercel.app/proof). Your browser reads what the contract owes and what it holds directly from Elysium, so you do not have to rely on our word.
 4. Look at the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49) on the explorer.
 
-The dashboard needs a wallet on Elysium. To click through it with test money, see [Run it yourself](#run-it-yourself).
+The dashboard does need a wallet on Elysium. If you would like to explore it with test money first, see [Run it yourself](#run-it-yourself).
 
 <p align="center"><img src="docs/images/dashboard.png" alt="The dashboard on Elysium with 0.1 of each slice, the BEDROCK price chart and the split panel" width="100%"></p>
 <p align="center"><sub>The dashboard on Elysium, holding the two halves of the first split.</sub></p>
 
-## What you can do with a slice
+## What a slice makes possible
 
-| You want to | You do this |
+Once the two parts are separate, several familiar things can be built from them.
+
+| If you would like to | You can |
 | --- | --- |
-| Get dollars and keep a way back to your basket | Borrow: split the basket and sell SAFER to a lender in one transaction |
-| Earn a set return | Buy SAFER for less than its fixed price |
-| Take more upside with a known worst case | Buy RISE. The most you can lose is what you paid. |
-| Protect a basket against a crash | Buy cover, which is a series turned around: USDC is locked and BEDROCK is the payment |
-| Hold several prices and dates as one token | Put slices in a new Montra composite from the Combine page |
+| Have dollars today and keep a way back to your basket | Split it and sell SAFER to a lender, in one transaction |
+| Earn a return that is known if the basket holds its value | Buy SAFER for less than its fixed price |
+| Have more upside, with a limit on the loss | Buy RISE. The most you can lose is what you paid. |
+| Protect a basket against a fall | Buy cover, which is the same contract with the roles exchanged: USDC is locked and BEDROCK is the payment |
+| Hold several prices and dates as one token | Place slices in a new Montra composite, from the Combine page |
 | Pay three holders in order | Split a SAFER slice again, with a lower price and a later date |
 
-Composites sit at both ends. A basket goes in at the start, and the slices that come out can become a new basket.
+What I find most interesting is that the process can repeat. A composite is separated into slices, and those slices can become the ingredients of a new composite.
 
 ## The life of a series
 
-Everyone who splits at the same price and date shares a series. Anyone can open one, up to two years out.
+People who choose the same basket, price and end date can share a series. Anyone may open one, with an end date up to two years away, and its terms cannot be changed afterwards.
 
 <p align="center"><img src="docs/diagrams/life.png" alt="A series is opened, stays open until the end date, goes through a 24-hour closing auction and settles" width="100%"></p>
 
-1. **Open.** People split and rejoin. A RISE holder can pay the fixed price and take a basket, and that money is set aside for SAFER.
-2. **Closing auction.** At the end date, whatever is still locked goes on sale for 24 hours.
-3. **Settled.** SAFER collects the fixed price and any unsold baskets. RISE collects what buyers paid above the fixed price. There is no deadline to collect.
+1. **Open.** Baskets can be split and recombined. A RISE holder may pay the fixed price and take a basket, and that payment is set aside for SAFER.
+2. **Closing auction.** At the end date, any basket that is still locked is offered for sale over 24 hours.
+3. **Settled.** SAFER collects the fixed price, together with any basket that nobody bought. RISE collects what buyers paid above the fixed price. There is no deadline for collecting.
 
-One detail took some care. If RISE buys a basket early, SAFER is part cash from then on. A person splitting after that has to bring the same mix of cash and basket, otherwise they would be buying a share of money that earlier holders were already paid.
+There is one subtle case. Suppose a RISE holder buys a basket early. SAFER is then backed partly by cash and partly by baskets. If a newcomer could still join with baskets alone, they would acquire a share of cash that earlier holders had already earned. For this reason, a new split has to bring the same mixture.
 
 ## How the closing price is found
 
-Bidders set it. The auction starts far above any sensible price and falls until someone buys. In series opened from the site it starts at 8 times the fixed price and halves every 8 hours.
+How can a contract learn what a basket is worth without asking a price feed? Our approach is to let buyers reveal it. The auction begins well above any price we would expect and falls until somebody decides to buy. In a series opened from the site, it begins at 8 times the fixed price and halves every 8 hours.
 
 <p align="center"><img src="docs/diagrams/auction.png" alt="For a fixed price of $8 the auction falls from $64 to $32 at 8 hours, $16 at 16 hours and $8 at 24 hours" width="760"></p>
 
-Waiting gets you a lower price and the chance that somebody buys first. If the basket is worth less than the fixed price, nobody has a reason to bid, and SAFER receives it.
+A buyer who waits may pay less, but accepts the possibility that another buyer acts first. If the basket is worth less than the fixed price, nobody has a reason to bid, and SAFER receives it.
 
-This only works well with more than one bidder. A RISE holder who doesn't want to depend on that should pay the fixed price before the date and take the basket.
+This reasoning assumes that several people are paying attention, and that may not be true. With a single bidder, the price can fall close to the fixed price and RISE would receive very little. A RISE holder who prefers not to depend on the auction can pay the fixed price before the end date and take the basket.
 
 ## Borrowing in one transaction
 
-A lender posts an offer such as "31 USDC for 4 SAFER at $8". A borrower with 4 BEDROCK takes it:
+Suppose a lender offers 31 USDC for 4 SAFER with a fixed price of $8, and a borrower holds 4 BEDROCK. The sequence is as follows:
 
 ```mermaid
 sequenceDiagram
@@ -139,9 +145,11 @@ sequenceDiagram
     P-->>L: 32 USDC
 ```
 
-The borrower pays 1 USDC for the loan. If they never come back, they keep the 31 USDC and owe nothing. The baskets go to auction, and they still collect anything above $8 each. If the lender's offer changes before the transaction lands, the whole thing reverts and the baskets stay where they were.
+The cost to the borrower is 1 USDC, plus network gas. If they decide not to return, they keep the 31 USDC and owe nothing. Their baskets go to the auction, and they still collect anything paid above $8 for each. If the lender's offer changes before the transaction arrives, the whole transaction is undone and the baskets stay with the borrower.
 
 ## Architecture
+
+We tried to keep the system small, because a small system is easier to examine. There are two contracts to understand, and a site that reads them.
 
 <p align="center"><img src="docs/diagrams/architecture.png" alt="The site asks a wallet to sign. The wallet calls PrismDesk and the Prism engine on Elysium. The engine locks BEDROCK and mints SAFER and RISE, which can go into Montra's composite factory." width="100%"></p>
 
@@ -152,9 +160,9 @@ The borrower pays 1 USDC for the loan. If they never come back, they keep the 31
 | [`SliceToken.sol`](contracts/SliceToken.sol) | The ERC-20 used for both slices, with permit. Only the engine can mint or burn it. |
 | [`web`](web) | The site: React, built with Vite into static files. It reads Elysium straight from the browser. |
 
-The contracts have no owner, no fee and no pause, and they can't be upgraded. The site shows BEDROCK's price from Montra's API so you can see where you stand. The contracts never read it.
+Nobody owns the contracts, which means that nobody can pause them, upgrade them or charge a fee, including me. The site displays BEDROCK's price from Montra's API to help people decide. The contracts never read it.
 
-[docs/architecture.md](docs/architecture.md) covers the accounting, the rounding and the reasons behind the main decisions.
+[docs/architecture.md](docs/architecture.md) explains the accounting, the rounding and the reasons for the main decisions.
 
 ## Live contracts
 
@@ -166,11 +174,11 @@ Everything is on Elysium, chain `99901`.
 | PrismDesk | [`0x3980fc8e3be4352186a1b5d39404ff6c2b9053c9`](https://elysium.kinetiq.xyz/address/0x3980fc8e3be4352186a1b5d39404ff6c2b9053c9) |
 | BEDROCK (Montra's) | [`0x78688be7f30a2c57614ea3ac62ad48bcc8c69806`](https://elysium.kinetiq.xyz/address/0x78688be7f30a2c57614ea3ac62ad48bcc8c69806) |
 
-`npm run verify` compiles this repo and compares the result with the code on chain. On 24 December 2026 both matched.
+`npm run verify` compiles this repo and compares the result with the code on chain. When I ran it on 24 December 2026, both matched. I would suggest running it again yourself.
 
 ## Run it yourself
 
-You need Node.js 22.10 or newer. I build it on 24.
+You will need Node.js 22.10 or newer.
 
 ```bash
 npm install
@@ -200,25 +208,27 @@ npm run dev:local
 
 To deploy your own copy, run `node scripts/cost.mjs` for a gas estimate, open `/deploy` on the site and confirm two transactions from your wallet. Then put the two addresses in `web/src/deployment.json`.
 
-## What has been tested
+## What the tests tell us
 
-There are 14 contract tests and one long test against a copy of Elysium.
+There are 14 contract tests, and one longer test that runs against a copy of Elysium.
 
-- The contract tests go through every step of a series, borrowing, cover, three layers, part-filled offers and wrong-stage calls. They also try a token that takes a fee on transfer and one that calls back in mid-transfer.
-- One test makes 140 random moves. It checks the backing after each and pays everybody out at the end.
-- The [fork test](test/fork.test.mjs) buys BEDROCK through Montra's own zap, borrows against it, builds a composite out of two SAFER slices with Montra's factory, runs the auction, and opens everything back up into dollars.
+- The contract tests cover each step of a series, borrowing, crash cover, three layers of slices, partly filled offers, and calls made at the wrong stage. They also include two hostile tokens: one that takes a fee on every transfer, and one that calls back into Prism during a transfer.
+- One test makes 140 random moves, checks after each that the series is fully backed, and then pays everybody.
+- The [fork test](test/fork.test.mjs) uses Montra's real contracts. It buys BEDROCK, borrows against it, builds a composite from two SAFER slices, runs the auction, and turns the result back into dollars.
 
-## What can go wrong
+These tests increase my confidence that the accounting is right. They cannot show that no mistake remains.
 
-Please read this before using real money.
+## What we do not know
 
-- Nobody outside the project has audited the contracts. A bug could lose everything in a series, so keep amounts small.
-- SAFER can lose money. If the basket falls below the fixed price, SAFER holders own a basket that is worth less.
-- RISE can end at zero, and often will.
-- It needs other people. Offers may be missing, and an auction with one bidder can end close to the fixed price, which hurts RISE.
-- Rebasing tokens aren't supported. One could break the series it is in. Other series are kept apart from it.
-- If a token inside a basket freezes, Prism can't unfreeze it.
-- The slices behave like options, and some countries restrict who can trade those.
+It is important to be honest about the limits of this work, especially if you intend to use real money.
+
+- Nobody outside the project has audited the contracts. An error could cost everything locked in a series, so I would recommend small amounts.
+- SAFER can lose money. If the basket ends below the fixed price, its holders own a basket that is worth less.
+- RISE can end at zero, and we should expect that to happen often.
+- Offers and the auction depend on other people taking part. Prism is new, and we do not yet know how many will.
+- Rebasing tokens are not supported. One of them could damage the series that uses it, although the accounts of other series are kept separate.
+- If a token inside a basket stops transferring, Prism has no way to repair it.
+- The slices behave like options, and some countries restrict who may trade those.
 
 ## Where things are
 
@@ -233,6 +243,6 @@ docs/           architecture notes, drawings, demo script
 
 ## Credit
 
-Splitting a position instead of lending against it follows [Vitalik Buterin's post on index assets built from options](https://ethresear.ch/t/building-index-tracking-assets-on-top-of-options-instead-of-debt/25036). split.markets does physically settled splits for ETH. Prism takes the idea to baskets, settles by auction, and makes slices that work as composite legs.
+The idea of splitting a position, where others would lend against it, comes from [Vitalik Buterin's post on index assets built from options](https://ethresear.ch/t/building-index-tracking-assets-on-top-of-options-instead-of-debt/25036). split.markets has built physically settled splits for ETH. What Prism adds is support for baskets, settlement by auction, and slices that can be used inside other composites.
 
 Prism is an independent project and isn't affiliated with Montra. The code is under the [MIT License](LICENSE).
