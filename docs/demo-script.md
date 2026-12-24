@@ -60,7 +60,8 @@ Go back to the home page.
 
 ## If something goes wrong
 
-- "No offers yet" in the Borrow tab means the $8 series isn't selected, or the test copy was restarted. Restart both terminals and refresh.
+- Don't refresh the page on the test copy. It switches you to a different test wallet with no BEDROCK in it. If that happens, sign out and choose Test wallet again.
+- "No offers yet" in the Borrow tab means the $8 series isn't selected, or the test copy was restarted. Restart both terminals, then sign out and connect again.
 - The BEDROCK price is live, so it will move. If it's far from ten dollars on the day, change the first line.
 - To start again with a clean wallet, stop both terminals and repeat the setup.
 
