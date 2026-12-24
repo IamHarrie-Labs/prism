@@ -38,7 +38,7 @@ export const saveDeployment = (d) => localStorage.setItem(`prism:${chain.id}`, J
 // ---------------------------------------------------------------- wallet
 
 // Wallets introduce themselves (EIP-6963), so someone with two installed can choose. window.ethereum is the fallback.
-const localWallet = { id: "local", name: "Test wallet", provider: { request: (r) => fetch("/rpc", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, ...r, method: r.method === "eth_requestAccounts" ? "eth_accounts" : r.method }) }).then((x) => x.json()).then((j) => { if (j.error) throw Object.assign(new Error(j.error.message), j.error); return r.method === "eth_requestAccounts" ? [j.result[Number(sessionStorage.getItem("local-user") ?? 1)]] : j.result; }) } };
+const localWallet = { id: "local", name: "Test wallet", provider: { request: (r) => fetch("/rpc", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, ...r, method: r.method === "eth_requestAccounts" ? "eth_accounts" : r.method }) }).then((x) => x.json()).then((j) => { if (j.error) throw Object.assign(new Error(j.error.message), j.error); return /^eth_(requestA|a)ccounts$/.test(r.method) ? [j.result[Number(sessionStorage.getItem("local-user") ?? 1)]] : j.result; }) } };
 const found = new Map(), heard = new WeakSet(), KEY = "prism:wallet";
 if (!LOCAL) {
   addEventListener("eip6963:announceProvider", (e) => { const { info, provider } = e.detail ?? {}; if (!info?.rdns || !provider) return; found.set(info.rdns, { id: info.rdns, name: info.name, icon: info.icon, provider }); dispatchEvent(new Event("prism-wallets")); });
