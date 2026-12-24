@@ -1,0 +1,8 @@
+node_modules
+web/dist
+.env*
+cache
+artifacts
+.claude
+ENTRY.md
+LANDING-COPY.md

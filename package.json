@@ -1,0 +1,30 @@
+{
+  "name": "prism",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "npm run compile && node --test test/unit.test.mjs",
+    "test:fork": "npm run compile && node --test test/fork.test.mjs",
+    "dev": "npm run compile && vite web",
+    "build": "npm run compile && vite build web",
+    "chain": "npm run compile && node scripts/local.mjs",
+    "dev:local": "node scripts/dev-local.mjs",
+    "verify": "npm run compile && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "hardhat": "^3.25.0",
+    "solc": "0.8.28",
+    "vite": "^8.4.6"
+  }
+}
