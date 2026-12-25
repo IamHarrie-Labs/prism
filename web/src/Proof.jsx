@@ -33,7 +33,7 @@ export default function Proof({ app }) {
   const total = priced?.every((r) => worth(r)) ? money(priced.reduce((n, r) => n + (Number(r.owed) / 10 ** r.token.decimals) * worth(r), 0)) : "–";
   return (
     <div className="wrap page" style={{ maxWidth: 920 }}>
-      <h1 style={{ fontSize: "2.6rem" }}>Proof of reserves</h1>
+      <h1>Proof of reserves</h1>
       <dl className="stats">
         <div><dt>Backing</dt><dd className={`num${all != null && all < 10_000 ? " no" : ""}`}>{all == null ? "–" : <><Ring of={all} size={26} />{pct(all)}</>}</dd></div>
         <div><dt>Value locked</dt><dd className="num">{rows ? total : "–"}</dd></div>

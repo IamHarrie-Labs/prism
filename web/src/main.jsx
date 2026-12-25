@@ -1,4 +1,4 @@
-import { StrictMode, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { StrictMode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "./style.css";
@@ -46,7 +46,8 @@ function App() {
   useEffect(() => { if (!news) return; const t = setTimeout(() => setNews(null), 9000); return () => clearTimeout(t); }, [news]);
   useEffect(() => { findDeployment().then(setDeployment); onWalletChange(setAccount); restore().then((a) => a && setAccount(a)).catch(() => {}).finally(() => setReady(true)); }, []);
   useEffect(() => { const f = () => document.visibilityState === "visible" && bedrockPrice().then(setPrice).catch(() => {}); f(); const t = setInterval(f, 60_000); return () => clearInterval(t); }, []);
-  const refresh = useCallback(async () => { if (!deployment) return; try { const next = await loadAll(deployment, account); /* commit now, so a button knows whether it is still on the page */ flushSync(() => { setData(next); setBad(null); }); } catch (e) { setBad(explain(e)); } }, [deployment, account]);
+  const turn = useRef(0), shown = useRef(0), refresh = useCallback(async () => { if (!deployment) return; const mine = ++turn.current; try { const next = await loadAll(deployment, account); if (mine < shown.current) return; shown.current = mine; // never replace a newer read with an older one
+    /* commit now, so a button knows whether it is still on the page */ flushSync(() => { setData(next); setBad(null); }); } catch (e) { if (mine === turn.current) setBad(explain(e)); } }, [deployment, account]);
   useEffect(() => { refresh(); const t = setInterval(() => document.visibilityState === "visible" && refresh(), 20_000); return () => clearInterval(t); }, [refresh]);
   const onConnect = useCallback(() => go("/app"), []), signOut = useCallback(async () => { await disconnect(); go("/"); setAccount(null); }, []);
   const app = useMemo(() => ({ deployment, account, data, price, refresh, act: { account, onConnect }, after: async (p) => { const r = await p; await refresh(); return r; } }), [deployment, account, data, price, refresh, onConnect]);
@@ -64,7 +65,7 @@ function App() {
   else if (!data) view = bad ? <div className="wrap page"><div className="empty"><h3>Elysium didn't answer</h3><p>{bad}</p><button type="button" onClick={refresh}>Try again</button></div></div> : <Loading />;
   else if (GATED.includes(page) && (page !== "app" || !arg || VIEW[arg])) view = <Dashboard key={page + arg} app={app} id={page === "series" && arg ? Number(arg) : undefined} view={page === "app" ? arg : { new: "new", pool: "combine" }[page]} />;
   else if (page === "proof") view = <Proof app={app} />;
-  else view = <div className="wrap page"><div className="empty"><h1 style={{ fontSize: "2.2rem" }}>Page not found</h1><p>The address may be mistyped, or the page may have moved.</p><a className="btn" href="/">Go home</a></div></div>;
+  else view = <div className="wrap page"><div className="empty"><h1>Page not found</h1><p>The address may be mistyped, or the page may have moved.</p><a className="btn" href="/">Go home</a></div></div>;
 
   const inApp = ["app", "series", "new", "pool", "proof"].includes(page) || (page === "deploy" && canDeploy);
   useLayoutEffect(() => { document.documentElement.classList.toggle("app", Boolean(page)); }, [page]);
@@ -86,7 +87,7 @@ function Deploy({ account, onConnect, deployment, onDone }) {
   const [made, setMade] = useState(null);
   return (
     <div className="wrap page" style={{ maxWidth: 640 }}>
-      <h1 style={{ fontSize: "2.6rem" }}>Deploy Prism</h1>
+      <h1>Deploy Prism</h1>
       <p className="lead">Two transactions from your own wallet, paid in HYPE on Elysium. This site never sees your key.</p>
       {deployment && !made && <p className="note">This site already points at an engine: <span className="num" style={{ wordBreak: "break-all" }}>{deployment.prism}</span></p>}
       <div className="card">

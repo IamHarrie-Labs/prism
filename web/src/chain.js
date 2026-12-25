@@ -147,10 +147,13 @@ async function send(account, call, say) {
 }
 async function allow(account, tokenAddress, spender, amount, say) {
   if (amount === 0n) return;
-  const has = await pub.readContract({ address: tokenAddress, abi: erc20Abi, functionName: "allowance", args: [account, spender] });
-  if (has >= amount) return;
+  const allowance = () => pub.readContract({ address: tokenAddress, abi: erc20Abi, functionName: "allowance", args: [account, spender] });
+  if ((await allowance()) >= amount) return;
   const t = await token(tokenAddress);
   await send(account, { address: tokenAddress, abi: erc20Abi, functionName: "approve", args: [spender, amount] }, (m) => say(m === "Confirm in your wallet" ? `Approve ${fmt(amount, t.decimals)} ${t.symbol} in your wallet` : m));
+  // a node can answer from just before the approval landed, so wait until it is visible before the next step
+  for (let i = 0; i < 12; i++) { if ((await allowance()) >= amount) return; await new Promise((r) => setTimeout(r, 500)); }
+  throw new Error(`Your wallet approved less than ${fmt(amount, t.decimals)} ${t.symbol}. Try again and keep the suggested amount.`);
 }
 const errs = (c) => [...c.abi, ...tokenErrors.filter((e) => !c.abi.some((x) => x.type === "error" && x.name === e.name))];
 export const prismCall = async (d, account, say, functionName, args, approvals = []) => {

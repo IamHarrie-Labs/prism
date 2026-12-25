@@ -2,11 +2,17 @@ import { useState } from "react";
 import { money } from "./chain.js";
 
 const DAY = 864e5, label = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+// A smooth line through evenly spaced points. It passes through every one and never rises or dips past them.
+function curve(p) {
+  const n = p.length - 1, h = p[1][0] - p[0][0], d = p.slice(1).map(([, y], i) => (y - p[i][1]) / h);
+  const m = p.map((_, i) => (i === 0 ? d[0] : i === n ? d[n - 1] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+  return p.slice(1).reduce((s, [x, y], i) => `${s}C${[p[i][0] + h / 3, p[i][1] + (m[i] * h) / 3, x - h / 3, y - (m[i + 1] * h) / 3, x, y].map((v) => v.toFixed(2)).join(" ")}`, `M${p[0].map((v) => v.toFixed(2)).join(" ")}`);
+}
 // BEDROCK's daily price from Montra, with the chosen series' fixed price drawn across it.
 export function PriceTile({ price, fixed }) {
   const [at, setAt] = useState(null), days = price?.days ?? [], usd = price?.usd;
   const pts = usd && days.length > 1 ? [...days.slice(0, -1), usd] : [], all = fixed ? [...pts, fixed] : pts, lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.14 || 1;
-  const x = (i) => (i / (pts.length - 1)) * 100, y = (v) => 100 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 100, line = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(2)} ${y(v).toFixed(2)}`).join(""), i = at ?? pts.length - 1, when = (n) => Date.now() - (pts.length - 1 - n) * DAY;
+  const x = (i) => (i / (pts.length - 1)) * 100, y = (v) => 100 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 100, line = pts.length > 1 ? curve(pts.map((v, i) => [x(i), y(v)])) : "", i = at ?? pts.length - 1, when = (n) => Date.now() - (pts.length - 1 - n) * DAY;
   const move = (e) => { const b = e.currentTarget.getBoundingClientRect(); setAt(Math.max(0, Math.min(pts.length - 1, Math.round(((e.clientX - b.left) / b.width) * (pts.length - 1))))); };
   return (
     <section className="tile price-tile" aria-label="BEDROCK price">
