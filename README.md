@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://useprism-app.vercel.app">Live app</a> ·
+  <a href="https://youtu.be/ge94FD4V8a8">Demo video</a> ·
   <a href="https://useprism-app.vercel.app/proof">Proof of reserves</a> ·
   <a href="https://useprism-app.vercel.app/docs">User docs</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
