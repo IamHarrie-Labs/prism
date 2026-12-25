@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://useprism-app.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/live%20app-useprism--app.vercel.app-0c0f14?style=flat-square"></a>
+  <a href="https://prismslices.xyz"><img alt="Live app" src="https://img.shields.io/badge/live%20app-prismslices.xyz-0c0f14?style=flat-square"></a>
   <img alt="Elysium, chain 99901" src="https://img.shields.io/badge/Elysium-chain%2099901-2c5fe0?style=flat-square">
   <img alt="Solidity 0.8.28" src="https://img.shields.io/badge/Solidity-0.8.28-363636?style=flat-square&logo=solidity">
   <img alt="15 tests" src="https://img.shields.io/badge/tests-15%20passing-0c6b45?style=flat-square">
@@ -16,10 +16,10 @@
 </p>
 
 <p align="center">
-  <a href="https://useprism-app.vercel.app">Live app</a> ·
+  <a href="https://prismslices.xyz">Live app</a> ·
   <a href="https://youtu.be/ge94FD4V8a8">Demo video</a> ·
-  <a href="https://useprism-app.vercel.app/proof">Proof of reserves</a> ·
-  <a href="https://useprism-app.vercel.app/docs">User docs</a> ·
+  <a href="https://prismslices.xyz/proof">Proof of reserves</a> ·
+  <a href="https://prismslices.xyz/docs">User docs</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/demo-script.md">Demo script</a>
 </p>
@@ -73,9 +73,9 @@ Both slices are ordinary ERC-20 tokens, so they can be sent, sold, or placed ins
 
 I would encourage you to check these claims yourself. None of the steps below needs a wallet.
 
-1. Open the [home page](https://useprism-app.vercel.app). The block at the top represents one BEDROCK at today's price, separated at $8.
+1. Open the [home page](https://prismslices.xyz). The block at the top represents one BEDROCK at today's price, separated at $8.
 2. Scroll to "One basket, four endings". It shows how the final price decides what each slice receives.
-3. Open the [proof page](https://useprism-app.vercel.app/proof). Your browser reads what the contract owes and what it holds directly from Elysium, so you do not have to rely on our word.
+3. Open the [proof page](https://prismslices.xyz/proof). Your browser reads what the contract owes and what it holds directly from Elysium, so you do not have to rely on our word.
 4. Look at the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49) on the explorer.
 
 The dashboard does need a wallet on Elysium. If you would like to explore it with test money first, see [Run it yourself](#run-it-yourself).

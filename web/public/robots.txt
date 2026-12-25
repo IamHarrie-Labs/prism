@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://useprism-app.vercel.app/sitemap.xml
+Sitemap: https://prismslices.xyz/sitemap.xml

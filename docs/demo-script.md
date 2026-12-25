@@ -9,7 +9,7 @@ Most of it is recorded on the test copy of Elysium, because the live board has n
 1. In one terminal run `npm run chain` and wait for `ready`. In a second one run `npm run dev:local`, then open `http://localhost:5178`.
 2. Press Open app and choose Test wallet. It starts with 20 BEDROCK and 1,000 USDC.
 3. In the panel on the right, pick the series "BEDROCK at $12.00" and split 1 BEDROCK. The Combine scene needs a slice from a second series.
-4. In other tabs, open the [live proof page](https://useprism-app.vercel.app/proof) and the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49).
+4. In other tabs, open the [live proof page](https://prismslices.xyz/proof) and the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49).
 5. Run `npm run verify` once and leave the result on screen in a terminal.
 
 Record at 1440 by 900 with the browser at 100% zoom.
@@ -56,7 +56,7 @@ Switch to the live proof page. Point at Owed and Held. Show the explorer tab for
 
 Go back to the home page.
 
-"It hasn't been audited, so start small. Prism. Split a basket by risk. You can try it at useprism-app dot vercel dot app."
+"It hasn't been audited, so start small. Prism. Split a basket by risk. You can try it at prismslices dot xyz."
 
 ## If something goes wrong
 
