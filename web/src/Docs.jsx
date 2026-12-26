@@ -98,7 +98,7 @@ const PAGES = [
     <h2>There may be nobody to trade with</h2><p>Prism is new. Offers may be thin or missing, and the closing auction may have one bidder or none. Buying the basket before the date avoids depending on the auction.</p>
     <h2>The tokens inside a basket</h2><p>BEDROCK holds other tokens. If one of them stops moving or loses its backing, BEDROCK is affected and Prism can't repair it.</p>
     <h2>The network</h2><p>Elysium is new. Its operators may pause, change or reset it. Moving HYPE out through its own bridge takes about a day.</p>
-    <h2>Series opened by strangers</h2><p>Anyone can open a series with any token. Check the token address in the series details before you split.</p>
+    <h2>Series opened by strangers</h2><p>Anyone can open a series with any token. Check the token address under More details before you split.</p>
     <h2>Rules where you live</h2><p>The slices behave like options. Some countries restrict who may trade them, and you are responsible for knowing whether that includes you.</p></>],
   ["faq", "FAQ", "Reference", "Short answers to common questions.", () => <>{[...FAQ, ["Can I sell a slice before the date?", "Yes, to anyone. Earn and Upside on the dashboard have a board where you can fill an offer or post your own."], ["What if I forget to collect?", "Nothing expires after settlement. Your share waits in the contract."], ["Can someone change a series after I join?", "No. No one has that ability, including the people who built Prism."]].map(([q, a]) => <section key={q}><h2>{q}</h2><p>{a}</p></section>)}</>],
 ];

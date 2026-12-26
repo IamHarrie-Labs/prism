@@ -2,7 +2,7 @@
 
 About 2 minutes 45 seconds. The lines in quotes are what you say. Everything else is what's on screen.
 
-Most of it is recorded on the test copy of Elysium, because the live board has no lender offers yet and a borrow needs one. The site shows a "Test copy of Elysium" banner the whole time, so leave it in the shot. The proof scene uses the real chain.
+Most of it is recorded on the test copy of Elysium, because the live board had no lender offers when it was recorded and a borrow needs one. The site shows a "Test copy of Elysium" banner the whole time, so leave it in the shot. The proof scene uses the real chain.
 
 ## Before you record
 

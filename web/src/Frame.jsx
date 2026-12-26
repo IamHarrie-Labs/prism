@@ -38,7 +38,7 @@ export function Footer({ deployment }) {
     <footer><div className="wrap">
       <div className="foot-top">
         <div className="foot-brand"><Mark size={44} /><p>One basket, separated into less risk and more upside.</p></div>
-        {COLS.map(([t, links]) => <nav key={t} aria-label={t}><h2>{t}</h2><ul>{links.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}{t === "Build" && deployment && <li><a href={explorer("address", deployment.prism)} target="_blank" rel="noreferrer">Explorer</a></li>}</ul></nav>)}
+        {COLS.map(([t, links]) => <nav key={t} aria-label={t}><h2>{t}</h2><ul>{links.map(([h, n]) => <li key={h}><a href={h}>{n}</a></li>)}{t === "Build" && deployment && <li><a href={explorer("address", deployment.prism)} target="_blank" rel="noreferrer">Explorer</a></li>}{t === "Project" && <li><a href="https://x.com/prismslices" target="_blank" rel="noreferrer">X</a></li>}</ul></nav>)}
       </div>
       <p className="foot-note"><span>Built on Elysium. Prism is independent of Montra.</span></p>
     </div></footer>
