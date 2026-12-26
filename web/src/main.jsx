@@ -2,8 +2,8 @@ import { StrictMode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, u
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "./style.css";
-import { LOCAL, bedrockPrice, deployAll, disconnect, explain, explorer, findDeployment, loadAll, onWalletChange, restore } from "./chain.js";
-import { Act } from "./ui.jsx";
+import { LOCAL, bedrockPrice, deployAll, disconnect, explain, findDeployment, loadAll, onWalletChange, restore } from "./chain.js";
+import { Act, Receipt } from "./ui.jsx";
 import Gate from "./Gate.jsx";
 import { Shell } from "./Shell.jsx";
 import Home from "./Home.jsx";
@@ -71,7 +71,7 @@ function App() {
   useLayoutEffect(() => { document.documentElement.classList.toggle("app", Boolean(page)); }, [page]);
   const gated = page && ready && !account && (GATED.includes(page) || page === "deploy"), inside = page && ready && account, body = <>
     {LOCAL && <div className="note" style={{ margin: 0, borderRadius: 0, textAlign: "center" }}>Test copy of Elysium. Nothing here is real money.</div>}
-    {inApp && account && <div className="toast" aria-live="polite">{news && <p className="note good" key={news.hash}>{news.good} {news.hash && !LOCAL && <a href={explorer("tx", news.hash)} target="_blank" rel="noreferrer">View transaction</a>}</p>}</div>}
+    {inApp && account && <div className="toast" aria-live="polite">{news && <Receipt key={news.hash} {...news} />}</div>}
     {inApp && !gated && data && bad && <div className="wrap"><p className="note">Couldn't refresh, so these figures may be old. <button type="button" className="quiet" onClick={refresh}>Try again</button></p></div>}
     <main id="main" tabIndex={-1} style={{ outline: "none" }}>{view}</main></>;
   return (

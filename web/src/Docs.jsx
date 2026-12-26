@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BEDROCK, USDC, explorer } from "./chain.js";
 import { FAQ } from "./Home.jsx";
+import { Icon } from "./Glyph.jsx";
 
 const Out = ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 const Addr = ({ a }) => (a ? <Out href={explorer("address", a)}><code>{a}</code></Out> : "Loading");
@@ -114,7 +115,7 @@ export default function Docs({ slug = "overview", deployment }) {
   return (
     <div className="wrap docs">
       <nav className="side" aria-label="Docs">{list}</nav>
-      <details className="side-small" key={slug}><summary>{page?.[1] ?? "Docs"}</summary><ul>{PAGES.map(([s, t]) => <li key={s}><a href={link(s)} aria-current={s === slug ? "page" : undefined}>{t}</a></li>)}</ul></details>
+      <details className="side-small" key={slug}><summary>{page?.[1] ?? "Docs"}<span className="add"><Icon name="plus" size={14} /></span></summary><ul>{PAGES.map(([s, t]) => <li key={s}><a href={link(s)} aria-current={s === slug ? "page" : undefined}>{t}</a></li>)}</ul></details>
       <article className="prose">
         {page ? <><h1>{page[1]}</h1><p className="lead">{page[3]}</p><Body d={deployment} />
           <nav className="next" aria-label="Previous and next page">{PAGES[i - 1] ? <a href={link(PAGES[i - 1][0])}><small>Previous</small>{PAGES[i - 1][1]}</a> : <span />}{PAGES[i + 1] && <a href={link(PAGES[i + 1][0])}><small>Next</small>{PAGES[i + 1][1]}</a>}</nav></>

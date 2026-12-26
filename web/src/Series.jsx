@@ -46,7 +46,7 @@ export function Borrow({ app, s, d }) {
     <>
       <Amount label="Deposit" value={text} onChange={setText} symbol={A.symbol} error={error} hint={have != null ? null : `Up to ${fmt(most, A.decimals)}`} max={max ? fmt(max, A.decimals) : null} onMax={() => setText(exact(max, A.decimals))} />
       <Facts rows={[["You receive", `${fmt(get, C.decimals)} ${C.symbol}`], ["Buy-back price", `${fmt(back, C.decimals)} ${C.symbol}`], ["Buy back by", d.date], ["If you don't", "Goes to auction"], ["Liquidation", "None"], ["Borrow cost", n ? `${fmt(cost, C.decimals)} ${C.symbol}` : `0 ${C.symbol}`], cashIn > 0n && ["Also deposit", `${fmt(cashIn, C.decimals)} ${C.symbol}`]]} />
-      <Act {...act} disabled={!n || Boolean(error) || full} done={`You received ${fmt(get, C.decimals)} ${C.symbol} and kept the right to buy back.`} run={(say) => app.after(deskCall(deployment, account, say, "borrow", [s.id, o.id, n, fresh ? assetIn : pad(assetIn), pad(cashIn), get], [[s.asset, fresh ? assetIn : pad(assetIn)], [s.cash, pad(cashIn)]]))}>Borrow {fmt(get, C.decimals)} {C.symbol}</Act>
+      <Act {...act} disabled={!n || Boolean(error) || full} done={`You received ${fmt(get, C.decimals)} ${C.symbol}. You kept the right to buy back.`} run={(say) => app.after(deskCall(deployment, account, say, "borrow", [s.id, o.id, n, fresh ? assetIn : pad(assetIn), pad(cashIn), get], [[s.asset, fresh ? assetIn : pad(assetIn)], [s.cash, pad(cashIn)]]))}>Borrow {fmt(get, C.decimals)} {C.symbol}</Act>
       <GetBedrock s={s} />
     </>
   );
@@ -66,7 +66,7 @@ export function Split({ app, s }) {
         <Icon name="down" />
         <div className="flow-out"><div><Glyph kind="safe" size={34} /><span>Safer</span><b className="num">{fmt(n ?? 0n, A.decimals)}</b></div><div><Glyph kind="rise" size={34} /><span>{s.insurance ? "Cover" : "Upside"}</span><b className="num">{fmt(assetIn, A.decimals)}</b></div></div>
       </div>
-      <Act {...act} disabled={!n || Boolean(error)} done="Split. Both slices are in your wallet." run={async (say) => { const r = await app.after(prismCall(deployment, account, say, "split", [s.id, n, first ? assetIn : pad(assetIn), pad(cashIn), account, account], [[s.asset, first ? assetIn : pad(assetIn)], [s.cash, pad(cashIn)]])); setText(""); return r; }}>Split</Act>
+      <Act {...act} disabled={!n || Boolean(error)} done={`${A.symbol} split. Both slices are in your wallet.`} run={async (say) => { const r = await app.after(prismCall(deployment, account, say, "split", [s.id, n, first ? assetIn : pad(assetIn), pad(cashIn), account, account], [[s.asset, first ? assetIn : pad(assetIn)], [s.cash, pad(cashIn)]])); setText(""); return r; }}>Split</Act>
       <GetBedrock s={s} />
     </>
   );
@@ -104,7 +104,7 @@ export function Book({ app, s, slice, symbol, mine, intro, start = "buy" }) {
       <div className="tabs" role="group" aria-label="Offer side">{["buy", "sell"].map((k) => <button key={k} type="button" aria-selected={side === k} aria-pressed={side === k} onClick={() => setSide(k)}>{k === "buy" ? "Buy" : "Sell"}</button>)}</div>
       <Amount label={side === "buy" ? "Amount" : "Amount"} value={text} onChange={setText} symbol={symbol} error={bad} hint={side === "sell" ? `Balance ${fmt(mine, A.decimals)}` : null} />
       <Amount label="Price" value={each} onChange={setEach} symbol="USDC" error={each && !(p > 0) ? "Enter a price above zero." : null} />
-      <Act {...act} disabled={!total || Boolean(bad)} done="Order placed." run={(say) => app.after(side === "buy" ? deskCall(deployment, account, say, "post", [USDC, slice, total, n], [[USDC, total]]) : deskCall(deployment, account, say, "post", [slice, USDC, n, total], [[slice, n]]))}>{total ? `Offer ${side === "buy" ? "to pay" : "at"} $${fmt(total, 6, 2)}` : "Place order"}</Act>
+      <Act {...act} disabled={!total || Boolean(bad)} done={`Order placed. ${side === "buy" ? "Buy" : "Sell"} ${fmt(n ?? 0n, A.decimals)} ${eq(slice, s.safer) ? "safer" : s.insurance ? "cover" : "upside"} at $${p}`} run={async (say) => { const r = await app.after(side === "buy" ? deskCall(deployment, account, say, "post", [USDC, slice, total, n], [[USDC, total]]) : deskCall(deployment, account, say, "post", [slice, USDC, n, total], [[slice, n]])); setText(""); setEach(""); return r; }}>{total ? `Offer ${side === "buy" ? "to pay" : "at"} $${fmt(total, 6, 2)}` : "Place order"}</Act>
     </>
   );
 }

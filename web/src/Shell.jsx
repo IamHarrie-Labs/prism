@@ -25,8 +25,8 @@ export function Shell({ page, arg, account, deployment, onSignOut, children }) {
         <button type="button" className="me" aria-haspopup="dialog" aria-label={`Profile, ${short(account)}`} onClick={() => setOpen(true)}><span className="num">{short(account)}</span><Avatar of={account} size={30} /></button>
       </header>
       <nav className="rail" aria-label="Main">
-        {RAIL.map(([h, icon, name, on]) => <a key={h} href={h} aria-label={name} aria-current={on.includes(page) ? "page" : undefined}><Icon name={icon} size={20} /><span aria-hidden="true">{name}</span></a>)}
-        <button type="button" aria-label="Profile" aria-haspopup="dialog" onClick={() => setOpen(true)}><Icon name="user" size={20} /><span aria-hidden="true">Profile</span></button>
+        {RAIL.map(([h, icon, name, on]) => <a key={h} href={h} aria-label={name} aria-current={on.includes(page) ? "page" : undefined} data-on={(!open && on.includes(page)) || undefined}><Icon name={icon} size={20} /><span aria-hidden="true">{name.split(" ")[0]}<em>{name.slice(name.split(" ")[0].length)}</em></span></a>)}
+        <button type="button" aria-label="Profile" aria-haspopup="dialog" data-on={open || undefined} onClick={() => setOpen(true)}><Icon name="user" size={20} /><span aria-hidden="true">Profile</span></button>
         <i aria-hidden="true" /><button type="button" aria-label="Sign out" onClick={onSignOut}><Icon name="signout" size={20} /><span aria-hidden="true">Sign out</span></button>
       </nav>
       {!right && <div className="wrap"><p className="note net" role="alert">{bad ?? `Your wallet is on another network.`}<button type="button" onClick={fix}>Switch to {chain.name}</button></p></div>}

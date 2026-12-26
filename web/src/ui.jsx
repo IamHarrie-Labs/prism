@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { chain, day, explain, explorer, fmt, LOCAL } from "./chain.js";
+import { Icon } from "./Glyph.jsx";
 
 const dollars = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 // What a series is, in words. Insurance locks dollars and names its price as baskets per dollar.
@@ -32,6 +33,12 @@ export function Amount({ label, value, onChange, symbol, hint, max, onMax, error
 }
 export const Facts = ({ rows }) => <dl className="facts">{rows.filter(Boolean).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
 
+// What a finished write leaves behind: "Order placed. 0.5 safer at $7.75" becomes a title and a detail.
+export function Receipt({ good, hash }) {
+  const cut = good.indexOf(". "), title = (cut < 0 ? good : good.slice(0, cut)).replace(/\.$/, ""), detail = cut < 0 ? null : good.slice(cut + 2).replace(/\.$/, "");
+  return <div className="receipt"><p><b>{title}</b>{detail && <small>{detail}</small>}</p>{hash && !LOCAL && <a href={explorer("tx", hash)} target="_blank" rel="noreferrer">Receipt<Icon name="out" size={14} /></a>}</div>;
+}
+
 // One button that runs a write, says what is happening, and reports the result.
 export function Act({ children, run, disabled, done = "Done.", account, onConnect, quiet }) {
   const [say, setSay] = useState(null), [out, setOut] = useState(null), alive = useRef(true);
@@ -49,7 +56,7 @@ export function Act({ children, run, disabled, done = "Done.", account, onConnec
     <>
       <button type="button" className={quiet ? "quiet wide" : "wide"} disabled={disabled || Boolean(say)} onClick={go}>{say ?? children}</button>
       <div aria-live="polite">
-        {out?.good && <p className="note good">{out.good} {out.hash && !LOCAL && <a href={explorer("tx", out.hash)} target="_blank" rel="noreferrer">View transaction</a>}</p>}
+        {out?.good && <Receipt {...out} />}
         {out?.bad && <p className="note bad">{out.bad}</p>}
       </div>
     </>
