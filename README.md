@@ -80,7 +80,8 @@ I would encourage you to check these claims yourself. None of the steps below ne
 2. Open the [home page](https://prismslices.xyz). The block at the top represents one BEDROCK at today's price, separated at $8.
 3. Scroll to "One basket, four endings". It shows how the final price decides what each slice receives.
 4. Open the [proof page](https://prismslices.xyz/proof). Your browser reads what the contract owes and what it holds directly from Elysium, so you do not have to rely on our word.
-5. Look at the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49) on the explorer.
+5. Look at the [first split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49) and the [first loan](https://elysium.kinetiq.xyz/tx/0x5ba7f0e7d96f47e2f1bd897d379ac18fe50141be56e1194f5b05e3f87c9ff65c) on the explorer. I made the split. The loan was taken by a friend I invited, from their own wallet.
+6. Ask the [Telegram bot](https://t.me/Prismslices_bot) what a lender would pay today.
 
 The dashboard does need a wallet on Elysium. If you would like to explore all of it with test money, see [Run it yourself](#run-it-yourself).
 

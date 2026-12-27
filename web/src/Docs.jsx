@@ -18,6 +18,7 @@ const PAGES = [
     <h2>Who it suits</h2>
     <ul><li>Holders who want dollars without selling their basket for good</li><li>Lenders who want a known payout and accept the basket as the fallback</li><li>Traders who want more exposure with a capped loss</li><li>Holders who want cover against a fall</li></ul></>],
   ["get-started", "Getting started", "Start here", "Set up a wallet and make a small first split.", () => <>
+    <h2>Practise first</h2><p><a href="/try">Try Prism</a> gives you a practice wallet. You can split, borrow and see what each slice pays at any final price. Nothing is sent, and you don't need a wallet.</p>
     <h2>What you need</h2>
     <ul><li>An Ethereum-style browser wallet such as MetaMask or Rabby</li><li>HYPE on Elysium for gas. Montra runs a <Out href="https://montramarkets.xyz/bridge">bridge page</Out></li><li>Some BEDROCK, from <Out href={`https://composites.montramarkets.xyz/c/${BEDROCK}`}>Montra</Out></li></ul>
     <h2>Make a first split</h2>
@@ -39,7 +40,7 @@ const PAGES = [
     <Table head={["Step", "Amount"]} rows={[["You lock", "4 BEDROCK"], ["A lender pays you", "31 USDC"], ["You pay to take the baskets back", "32 USDC"], ["Cost of borrowing", "1 USDC"]]} />
     <p>The app does the split and the sale in one transaction. If the lender's offer has changed, the whole thing is cancelled and your basket stays with you.</p>
     <h2>If you don't pay it back</h2><p>You keep the cash and owe nothing. The baskets go to auction, and you still collect anything they make above the fixed price.</p>
-    <h2>What to watch</h2><ul><li>You need a lender's offer on the board. Without one you can list the safer slice at your own price.</li><li>If the basket is worth more than the fixed price near the date, take it back yourself. Relying on the auction may pay you less.</li><li>There are no reminders. Put the end date in your calendar.</li></ul></>],
+    <h2>What to watch</h2><ul><li>You need a lender's offer on the board. Without one you can list the safer slice at your own price.</li><li>If the basket is worth more than the fixed price near the date, take it back yourself. Relying on the auction may pay you less.</li><li>Put the end date in your calendar. Send your wallet address to the <a href="/docs/telegram">Telegram bot</a> and it gives you a link that does this.</li></ul></>],
   ["earn", "Earning", "Using slices", "Buy the safer slice below its fixed price.", () => <>
     <p>A safer slice with a fixed price of $8 might sell for $7.75 today. If the basket is worth more than $8 at the end and buyers turn up, you collect $8.</p>
     <h2>Where the return comes from</h2><p>It is payment for two things: waiting until the date, and accepting the basket if its price falls below the fixed price.</p>
@@ -61,6 +62,10 @@ const PAGES = [
     <p>To collect, open the composite first and take the slices out. A pool holding upside slices needs opening before their date if you want to buy the baskets.</p>
     <p>Montra may list a pool without a price, because it has no market price for the slices inside.</p>
     <h2>Three layers</h2><p>Split a basket at $12, then split its safer slice at $6 with a later end date. You now hold a senior layer paid up to $6, a middle layer from $6 to $12, and a top layer above that. The second series needs the later date so the first one has settled before it ends.</p></>],
+  ["telegram", "Telegram bot", "Using slices", "Check a loan or your slices from Telegram.", () => <>
+    <p>Open <Out href="https://t.me/Prismslices_bot">@Prismslices_bot</Out> and press Start.</p>
+    <Table head={["Send", "You get"]} rows={[[<code>/borrow</code>, "What a lender pays for each BEDROCK today, and the price to buy it back"], [<code>/borrow 0.1</code>, "The same for an exact amount"], [<code>/series</code>, "Every open series and its end date"], ["A wallet address", "The slices it holds, how long is left and a calendar link for the end date"]]} />
+    <h2>What it can't do</h2><p>The bot only reads what is public on Elysium. It can't move your tokens, it doesn't store your address, and it never asks for a seed phrase or private key. To borrow, you confirm in your own wallet on the site.</p></>],
   ["settlement", "Settlement and auction", "Reference", "How the final price is found without a price feed.", () => <>
     <p>When a series reaches its date, the baskets still locked go on sale for 24 hours.</p>
     <h2>The price</h2><p>The auction opens at the fixed price multiplied by 2 to the power of <i>n</i>. Series opened in the app use <i>n</i> = 3, so they open at 8 times the fixed price. The price halves at even steps and moves in a straight line between them.</p>

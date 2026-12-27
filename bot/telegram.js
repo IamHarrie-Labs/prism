@@ -15,8 +15,9 @@ const answers = {
     if (!list.length) return ["No lender is waiting right now.", [[link("Open Prism", `${SITE}/app`)]]];
     if (arg && !/^\d{0,12}(\.\d{1,18})?$/.test(arg)) return ["Send an amount, such as <code>/borrow 0.5</code>"];
     const n = parseUnits(arg || "1", 18), fit = list.find((x) => n <= x.most), { s, o, each } = fit ?? list[0];
-    if (arg && (n === 0n || !fit)) return [n ? `No single offer covers ${fmt(n, 18)} ${s.A.symbol}. Try a smaller amount.` : "Send an amount above zero."];
-    if (!arg) return [`A lender pays <b>${fmt(each, 6)} USDC</b> for each ${s.A.symbol}.\nBuy back for ${fmt(s.strike, 6)} USDC by ${s.date}.\nNo liquidation.\n\nFor an exact amount, send <code>/borrow 0.5</code>`, [[link("Borrow", `${SITE}/series/${s.id}`), link("Try it first", `${SITE}/try`)]]];
+    const top = list.reduce((m, x) => (x.most > m ? x.most : m), 0n), eg = [5n, 1n].map((k) => k * 10n ** 17n).find((k) => k <= top); // an example the open offers can really fill
+    if (arg && (n === 0n || !fit)) return [n ? `Lenders can take up to <b>${fmt(top, 18)} ${s.A.symbol}</b> right now. Try a smaller amount.` : "Send an amount above zero."];
+    if (!arg) return [`A lender pays <b>${fmt(each, 6)} USDC</b> for each ${s.A.symbol}.\nBuy back for ${fmt(s.strike, 6)} USDC by ${s.date}.\nNo liquidation.${eg ? `\n\nFor an exact amount, send <code>/borrow ${fmt(eg, 18)}</code>` : ""}`, [[link("Borrow", `${SITE}/series/${s.id}`), link("Try it first", `${SITE}/try`)]]];
     const asset = s.supply ? up(n, s.locked, s.supply) : n, cash = s.supply ? up(n, s.paid, s.supply) : 0n;
     return [`Deposit <b>${fmt(asset, 18)} ${s.A.symbol}</b>${cash ? ` and ${fmt(cash, 6)} USDC` : ""}\nReceive <b>${fmt((n * o.sellAmount) / o.buyAmount, 6)} USDC</b>\nBuy back for ${fmt(up(asset, s.strike, s.unit), 6)} USDC by ${s.date}`, [[link("Borrow", `${SITE}/series/${s.id}`)]]];
   },
