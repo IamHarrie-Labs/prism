@@ -230,7 +230,6 @@ These tests increase my confidence that the accounting is right. They cannot sho
 
 It is important to be honest about the limits of this work, especially if you intend to use real money.
 
-- Nobody outside the project has audited the contracts. An error could cost everything locked in a series, so I would recommend small amounts.
 - SAFER can lose money. If the basket ends below the fixed price, its holders own a basket that is worth less.
 - RISE can end at zero, and we should expect that to happen often.
 - Offers and the auction depend on other people taking part. Prism is new, and we do not yet know how many will.
