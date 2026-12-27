@@ -20,6 +20,7 @@
   <a href="https://prismslices.xyz/try">Try it without a wallet</a> ·
   <a href="https://youtu.be/ge94FD4V8a8">Demo video</a> ·
   <a href="https://x.com/prismslices">X</a> ·
+  <a href="https://t.me/Prismslices_bot">Telegram bot</a> ·
   <a href="https://prismslices.xyz/proof">Proof of reserves</a> ·
   <a href="https://prismslices.xyz/docs">User docs</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
@@ -163,6 +164,7 @@ We tried to keep the system small, because a small system is easier to examine. 
 | [`PrismDesk.sol`](contracts/PrismDesk.sol) | A board of offers held in escrow, plus the one-transaction borrow. It has no special rights over the engine. |
 | [`SliceToken.sol`](contracts/SliceToken.sol) | The ERC-20 used for both slices, with permit. Only the engine can mint or burn it. |
 | [`web`](web) | The site: React, built with Vite into static files. It reads Elysium straight from the browser. |
+| [`bot`](bot) | A [Telegram bot](https://t.me/Prismslices_bot) that quotes a loan, looks up the slices in a wallet and can post alerts. It only reads, and it saves nothing. |
 
 Nobody owns the contracts, which means that nobody can pause them, upgrade them or charge a fee, including me. The site displays BEDROCK's price from Montra's API to help people decide. The contracts never read it.
 
@@ -207,6 +209,7 @@ npm run dev:local
 | --- | --- |
 | `npm test` | Contract tests on a local chain |
 | `npm run test:fork` | The full loop on a copy of Elysium, with Montra's real contracts |
+| `npm run test:bot` | The Telegram bot on live data, with a stand-in for Telegram |
 | `npm run verify` | Compares the live contracts with this repo |
 | `npm run build` | Builds the site into `web/dist` |
 
@@ -241,6 +244,7 @@ contracts/      the engine, the desk and the slice token
 test/           contract tests and the fork test
 scripts/        compile, verify, gas estimate, local copy of Elysium
 web/            the site
+bot/            the Telegram bot
 brand/          logo studies
 docs/           architecture notes, drawings, demo script
 ```

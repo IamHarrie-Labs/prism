@@ -144,6 +144,7 @@ async function send(account, call, say) {
   say("Waiting for Elysium");
   const receipt = await pub.waitForTransactionReceipt({ hash });
   if (receipt.status !== "success") throw new Error("The transaction failed on chain. Nothing was exchanged; only gas was spent.");
+  if (!LOCAL && receipt.logs.some((l) => [shipped.prism, shipped.desk].some((a) => a.toLowerCase() === l.address.toLowerCase()))) fetch("/api/event", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ hash }), keepalive: true }).catch(() => {}); // lets the Telegram channel hear about it
   return { hash, receipt, result };
 }
 async function allow(account, tokenAddress, spender, amount, say) {

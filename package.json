@@ -7,8 +7,9 @@
     "compile": "node scripts/compile.mjs",
     "test": "npm run compile && node --test test/unit.test.mjs",
     "test:fork": "npm run compile && node --test test/fork.test.mjs",
+    "test:bot": "npm run build && node --test test/bot.test.mjs",
     "dev": "npm run compile && vite web",
-    "build": "npm run compile && vite build web",
+    "build": "npm run compile && vite build web && node scripts/bot.mjs",
     "chain": "npm run compile && node scripts/local.mjs",
     "dev:local": "node scripts/dev-local.mjs",
     "verify": "npm run compile && node scripts/verify.mjs"
