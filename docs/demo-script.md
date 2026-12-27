@@ -1,6 +1,6 @@
 # Demo video
 
-[Watch it on YouTube](https://youtu.be/ge94FD4V8a8). This is what the narrator says.
+[Watch it on YouTube](https://youtu.be/Nr9x37JuoZQ). This is what the narrator says.
 
 1. Suppose you hold a basket you believe in, and you need dollars today. Must you sell it?
 2. Montra lets one token hold many. This is Bedrock. And once a basket is a single token, we can ask a new question. What if we could divide it by risk?

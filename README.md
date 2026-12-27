@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://prismslices.xyz">Live app</a> ·
   <a href="https://prismslices.xyz/try">Try it without a wallet</a> ·
-  <a href="https://youtu.be/ge94FD4V8a8">Demo video</a> ·
+  <a href="https://youtu.be/Nr9x37JuoZQ">Demo video</a> ·
   <a href="https://x.com/prismslices">X</a> ·
   <a href="https://t.me/Prismslices_bot">Telegram bot</a> ·
   <a href="https://prismslices.xyz/proof">Proof of reserves</a> ·
