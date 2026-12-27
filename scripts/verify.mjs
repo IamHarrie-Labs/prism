@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createPublicClient, encodeDeployData, http } from "viem";
 const c = JSON.parse(readFileSync("web/src/contracts.json", "utf8")), d = JSON.parse(readFileSync("web/src/deployment.json", "utf8"));
-const pub = createPublicClient({ transport: http("https://rpc.montramarkets.xyz") });
+const pub = createPublicClient({ transport: http("https://rpc.elysium.kinetiq.xyz") });
 let ok = (await pub.getChainId()) === 99901;
 console.log("chain 99901:", ok);
 for (const [name, address, args] of [["Prism", d.prism, []], ["PrismDesk", d.desk, [d.prism]]]) {

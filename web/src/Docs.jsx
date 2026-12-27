@@ -25,7 +25,7 @@ const PAGES = [
     <p>While you hold both slices you can press Rejoin at any time before the end date and get your basket back. You only pay gas.</p>
     <h2>Adding Elysium to a wallet</h2>
     <p>The app asks your wallet to add the network when it needs to. To add it by hand, use these details.</p>
-    <Table head={["Setting", "Value"]} rows={[["Network name", "Elysium"], ["Chain ID", <code>99901</code>], ["RPC URL", <code>https://rpc.montramarkets.xyz</code>], ["Currency", "HYPE"], ["Explorer", <code>https://elysium.kinetiq.xyz</code>]]} /></>],
+    <Table head={["Setting", "Value"]} rows={[["Network name", "Elysium"], ["Chain ID", <code>99901</code>], ["RPC URL", <code>https://rpc.elysium.kinetiq.xyz</code>], ["Currency", "HYPE"], ["Explorer", <code>https://elysium.kinetiq.xyz</code>]]} /></>],
   ["how-it-works", "How a series works", "Start here", "The life of a series from first split to last payout.", () => <>
     <h2>Opening a series</h2><p>Anyone can open one by choosing a token, a fixed price and an end date up to two years away. The terms can't be edited afterwards, including by the person who opened it.</p>
     <h2>Splitting</h2><p>In a new series, one basket makes one safer slice and one upside slice. The number of baskets locked always equals the number of upside slices that exist.</p>

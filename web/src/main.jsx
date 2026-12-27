@@ -9,6 +9,7 @@ import { Shell } from "./Shell.jsx";
 import Home from "./Home.jsx";
 import Dashboard from "./Dashboard.jsx";
 import Proof from "./Proof.jsx";
+import Try from "./Try.jsx";
 import { Footer, Header } from "./Frame.jsx";
 import Docs, { docTitle } from "./Docs.jsx";
 import Legal, { LEGAL } from "./Legal.jsx";
@@ -33,7 +34,7 @@ const useRoute = () => {
   return path.split("/").filter(Boolean);
 };
 const go = (to) => { history.pushState(null, "", to); dispatchEvent(new PopStateEvent("popstate")); scrollTo({ top: 0, behavior: "instant" }); };
-const TITLES = { "": "Prism: split a basket by risk", app: "Dashboard", series: "Dashboard", new: "New series", pool: "Combine slices", proof: "Proof of reserves", docs: "Docs", security: "Security", terms: "Terms", privacy: "Privacy" };
+const TITLES = { "": "Prism: split a basket by risk", app: "Dashboard", series: "Dashboard", new: "New series", pool: "Combine slices", proof: "Proof of reserves", try: "Try Prism", docs: "Docs", security: "Security", terms: "Terms", privacy: "Privacy" };
 
 const VIEW = { markets: "Markets", orders: "Orders" }, GATED = ["app", "series", "new", "pool"];
 let sessionDeploy = false;
@@ -65,9 +66,10 @@ function App() {
   else if (!data) view = bad ? <div className="wrap page"><div className="empty"><h3>Elysium didn't answer</h3><p>{bad}</p><button type="button" onClick={refresh}>Try again</button></div></div> : <Loading />;
   else if (GATED.includes(page) && (page !== "app" || !arg || VIEW[arg])) view = <Dashboard key={page + arg} app={app} id={page === "series" && arg ? Number(arg) : undefined} view={page === "app" ? arg : { new: "new", pool: "combine" }[page]} />;
   else if (page === "proof") view = <Proof app={app} />;
+  else if (page === "try") view = <Try app={app} />;
   else view = <div className="wrap page"><div className="empty"><h1>Page not found</h1><p>The address may be mistyped, or the page may have moved.</p><a className="btn" href="/">Go home</a></div></div>;
 
-  const inApp = ["app", "series", "new", "pool", "proof"].includes(page) || (page === "deploy" && canDeploy);
+  const inApp = ["app", "series", "new", "pool", "proof", "try"].includes(page) || (page === "deploy" && canDeploy);
   useLayoutEffect(() => { document.documentElement.classList.toggle("app", Boolean(page)); }, [page]);
   const gated = page && ready && !account && (GATED.includes(page) || page === "deploy"), inside = page && ready && account, body = <>
     {LOCAL && <div className="note" style={{ margin: 0, borderRadius: 0, textAlign: "center" }}>Test copy of Elysium. Nothing here is real money.</div>}

@@ -9,7 +9,7 @@ export default {
       hardfork: "prague",
       chainId: 31337,
       accounts: { count: 6 },
-      forking: { url: process.env.ELYSIUM_RPC_URL || "https://rpc.montramarkets.xyz" },
+      forking: { url: process.env.ELYSIUM_RPC_URL || "https://rpc.elysium.kinetiq.xyz" },
     },
   },
 };

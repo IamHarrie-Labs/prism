@@ -21,7 +21,7 @@ function Hero({ now, live }) {
       <div className="hero-copy wrap">
         <h1>Split a basket by risk.</h1>
         <p className="lead">Prism separates a Montra composite into two tokens: one with less risk, and one with more of the upside.</p>
-        <div className="row"><a className="btn" href="/app">Open the app</a><a className="btn quiet" href="/docs">Read the docs</a></div>
+        <div className="row"><a className="btn" href="/app">Open the app</a><a className="btn quiet" href="/try">Try without a wallet</a></div>
       </div>
       <Suspense fallback={<div className="stone" />}>
         <Stone skew={0.42} unit={0.27} gap={0.66} view={7.7} label={`One basket worth ${money(now)}, split into a safer slice worth ${money(safer)} and an upside slice worth ${money(rise)}.`}
@@ -34,7 +34,7 @@ function Hero({ now, live }) {
 
 function Ticker({ price, deployment, data }) {
   const facts = [
-    ["Network", "Elysium"], ["Latest block", data ? data.block.toLocaleString("en-US") : "Reading"], ["BEDROCK", price?.usd ? money(price.usd) : "Reading"],
+    ["Network", "Elysium"], ["Latest block", data ? data.block.toLocaleString("en-US") : "Reading"], ...(price?.usd ? [["BEDROCK", money(price.usd)]] : []),
     ["Series open", data ? data.series.filter((s) => s.phase === "open").length : "Reading"], ["Prism fee", "None"], ["Admin keys", "None"], ["Price feeds", "None"],
     ["Engine", deployment ? <a href={explorer("address", deployment.prism)} target="_blank" rel="noreferrer">{deployment.prism.slice(0, 6)}…{deployment.prism.slice(-4)}</a> : "Reading"],
   ];
@@ -173,6 +173,6 @@ const Close = () => (
   <section className="close" style={{ backgroundImage: "url(/art/night.webp)" }}><div className="wrap">
     <h2>Begin with a small experiment.</h2>
     <p>Half a BEDROCK is enough to see how the two slices behave. While you hold both, you can rejoin them any time before the end date.</p>
-    <div className="row"><a className="btn light" href="/app">Open the app</a><a className="btn ghost" href="/docs/get-started">Getting started</a></div>
+    <div className="row"><a className="btn light" href="/app">Open the app</a><a className="btn ghost" href="/try">Try without a wallet</a></div>
   </div></section>
 );

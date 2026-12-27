@@ -1,7 +1,7 @@
 // Asks Elysium what deploying would cost. Read-only: sends nothing.
 import { createPublicClient, encodeDeployData, formatEther, http } from "viem";
 import c from "../web/src/contracts.json" with { type: "json" };
-const pub = createPublicClient({ transport: http("https://rpc.montramarkets.xyz") });
+const pub = createPublicClient({ transport: http("https://rpc.elysium.kinetiq.xyz") });
 const from = "0x000000000000000000000000000000000000dEaD", gasPrice = await pub.getGasPrice();
 let total = 0n;
 for (const [n, args] of [["Prism", []], ["PrismDesk", [from]]]) {

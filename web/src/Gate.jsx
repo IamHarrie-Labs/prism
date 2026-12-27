@@ -16,6 +16,7 @@ export default function Gate({ onAccount }) {
         {list.length ? <ul className="wallet-list">{list.map((w) => <li key={w.id}><button type="button" className="quiet" disabled={Boolean(busy)} onClick={() => pick(w)}>{w.icon?.startsWith("data:image/") ? <img src={w.icon} alt="" width="30" height="30" /> : <span className="no-icon" aria-hidden="true"><Icon name="lock" size={16} /></span>}{w.name}<small>{busy === w.id ? "Check your wallet" : <Icon name="out" size={16} />}</small></button></li>)}</ul>
           : phone ? <a className="btn wide" href={`https://metamask.app.link/dapp/${location.host}${location.pathname}`}>Open in MetaMask</a>
           : <><p className="soft">No wallet found in this browser.</p><div className="wallet-row"><a className="btn" href="https://metamask.io/download/" target="_blank" rel="noreferrer">Get MetaMask</a><a className="btn quiet" href="https://rabby.io/" target="_blank" rel="noreferrer">Get Rabby</a></div></>}
+        <a className="btn quiet wide" href="/try">Try without a wallet</a>
         {bad && <p className="note bad" role="alert">{bad}</p>}
         <p className="hint">{LOCAL ? "Test copy. Nothing here is real money." : <>By connecting you accept the <a href="/terms">Terms</a> and <a href="/docs/risks">Risks</a>.</>}</p>
       </section>

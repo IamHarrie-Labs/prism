@@ -1,4 +1,4 @@
-import { createPublicClient, createWalletClient, custom, defineChain, erc20Abi, formatUnits, http, parseAbi, parseEventLogs, parseUnits, stringToHex, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
+import { createPublicClient, createWalletClient, custom, defineChain, erc20Abi, fallback, formatUnits, http, parseAbi, parseEventLogs, parseUnits, stringToHex, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from "viem";
 import contracts from "./contracts.json";
 import shipped from "./deployment.json";
 
@@ -8,11 +8,12 @@ export const chain = defineChain({
   id: LOCAL ? 31337 : 99901,
   name: LOCAL ? "Elysium (local copy)" : "Elysium",
   nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 },
-  rpcUrls: { default: { http: [LOCAL ? `${location.origin}/rpc` : "https://rpc.montramarkets.xyz"] } },
+  rpcUrls: { default: { http: LOCAL ? [`${location.origin}/rpc`] : ["https://rpc.elysium.kinetiq.xyz", "https://rpc.montramarkets.xyz"] } },
   blockExplorers: { default: { name: "Elysium explorer", url: "https://elysium.kinetiq.xyz" } },
   contracts: { multicall3: { address: "0xcA11bde05977b3631167028862bE2a173976CA11" } },
 });
-export const pub = createPublicClient({ chain, transport: http(), batch: { multicall: true }, pollingInterval: 1000 });
+// Two nodes, so the site keeps working when one is down.
+export const pub = createPublicClient({ chain, transport: fallback(chain.rpcUrls.default.http.map((u) => http(u, { retryCount: 1, timeout: 8000 })), { retryCount: 1 }), batch: { multicall: true }, pollingInterval: 1000 });
 export const explorer = (kind, x) => `${chain.blockExplorers.default.url}/${kind}/${x}`;
 
 export const BEDROCK = "0x78688be7f30a2c57614ea3ac62ad48bcc8c69806";

@@ -28,7 +28,7 @@ export function Header({ page, account }) {
 }
 
 const COLS = [
-  ["App", [["/app", "Dashboard"], ["/new", "New series"], ["/pool", "Combine slices"], ["/proof", "Proof of reserves"]]],
+  ["App", [["/app", "Dashboard"], ["/try", "Try Prism"], ["/new", "New series"], ["/pool", "Combine slices"], ["/proof", "Proof of reserves"]]],
   ["Learn", [["/docs/get-started", "Getting started"], ["/docs/how-it-works", "How it works"], ["/docs/risks", "Risks"], ["/docs/faq", "FAQ"]]],
   ["Build", [["/docs/contracts", "Contracts"], ["/docs/settlement", "Settlement"], ["/docs/pooling", "Slices in composites"]]],
   ["Project", [["/security", "Security"], ["/terms", "Terms"], ["/privacy", "Privacy"]]],

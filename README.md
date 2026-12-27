@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://prismslices.xyz">Live app</a> ·
+  <a href="https://prismslices.xyz/try">Try it without a wallet</a> ·
   <a href="https://youtu.be/ge94FD4V8a8">Demo video</a> ·
   <a href="https://x.com/prismslices">X</a> ·
   <a href="https://prismslices.xyz/proof">Proof of reserves</a> ·
@@ -74,12 +75,13 @@ Both slices are ordinary ERC-20 tokens, so they can be sent, sold, or placed ins
 
 I would encourage you to check these claims yourself. None of the steps below needs a wallet.
 
-1. Open the [home page](https://prismslices.xyz). The block at the top represents one BEDROCK at today's price, separated at $8.
-2. Scroll to "One basket, four endings". It shows how the final price decides what each slice receives.
-3. Open the [proof page](https://prismslices.xyz/proof). Your browser reads what the contract owes and what it holds directly from Elysium, so you do not have to rely on our word.
-4. Look at the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49) on the explorer.
+1. [Try it](https://prismslices.xyz/try). A practice wallet lets you split a basket or borrow against it, then choose a final price and see what each slice pays. Elysium runs the real contracts for each step and sends nothing.
+2. Open the [home page](https://prismslices.xyz). The block at the top represents one BEDROCK at today's price, separated at $8.
+3. Scroll to "One basket, four endings". It shows how the final price decides what each slice receives.
+4. Open the [proof page](https://prismslices.xyz/proof). Your browser reads what the contract owes and what it holds directly from Elysium, so you do not have to rely on our word.
+5. Look at the [first real split](https://elysium.kinetiq.xyz/tx/0x680885e4ebe34ed6998eed73b6e7f9394e49ab03b8e0c2c320203f981dc54f49) on the explorer.
 
-The dashboard does need a wallet on Elysium. If you would like to explore it with test money first, see [Run it yourself](#run-it-yourself).
+The dashboard does need a wallet on Elysium. If you would like to explore all of it with test money, see [Run it yourself](#run-it-yourself).
 
 <p align="center"><img src="docs/images/dashboard.png" alt="The dashboard on Elysium with 0.1 of each slice, the BEDROCK price chart and the split panel" width="100%"></p>
 <p align="center"><sub>The dashboard on Elysium, holding the two halves of the first split.</sub></p>
@@ -176,7 +178,7 @@ Everything is on Elysium, chain `99901`.
 | PrismDesk | [`0x3980fc8e3be4352186a1b5d39404ff6c2b9053c9`](https://elysium.kinetiq.xyz/address/0x3980fc8e3be4352186a1b5d39404ff6c2b9053c9) |
 | BEDROCK (Montra's) | [`0x78688be7f30a2c57614ea3ac62ad48bcc8c69806`](https://elysium.kinetiq.xyz/address/0x78688be7f30a2c57614ea3ac62ad48bcc8c69806) |
 
-`npm run verify` compiles this repo and compares the result with the code on chain. When I ran it on 24 December 2026, both matched. I would suggest running it again yourself.
+`npm run verify` compiles this repo and compares the result with the code on chain. When I ran it on 27 December 2026, both matched. I would suggest running it again yourself.
 
 ## Run it yourself
 
