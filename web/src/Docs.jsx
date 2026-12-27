@@ -22,7 +22,7 @@ const PAGES = [
     <h2>What you need</h2>
     <ul><li>An Ethereum-style browser wallet such as MetaMask or Rabby</li><li>HYPE on Elysium for gas. Montra runs a <Out href="https://montramarkets.xyz/bridge">bridge page</Out></li><li>Some BEDROCK, from <Out href={`https://composites.montramarkets.xyz/c/${BEDROCK}`}>Montra</Out></li></ul>
     <h2>Make a first split</h2>
-    <ol><li>Open the <a href="/app">dashboard</a>, connect your wallet and choose a series.</li><li>Go to the Split tab and enter a small amount.</li><li>Approve the basket, then confirm the split. Your wallet shows two requests.</li><li>Both slices appear under Your slices.</li></ol>
+    <ol><li>Open the <a href="/app">dashboard</a>, connect your wallet and choose a series.</li><li>Go to the Split tab and enter a small amount.</li><li>Approve the basket, then confirm the split. Your wallet shows two requests.</li><li>Both slices appear under Positions.</li></ol>
     <p>While you hold both slices you can press Rejoin at any time before the end date and get your basket back. You only pay gas.</p>
     <h2>Adding Elysium to a wallet</h2>
     <p>The app asks your wallet to add the network when it needs to. To add it by hand, use these details.</p>
@@ -39,13 +39,16 @@ const PAGES = [
     <h2>Example</h2>
     <Table head={["Step", "Amount"]} rows={[["You lock", "4 BEDROCK"], ["A lender pays you", "31 USDC"], ["You pay to take the baskets back", "32 USDC"], ["Cost of borrowing", "1 USDC"]]} />
     <p>The app does the split and the sale in one transaction. If the lender's offer has changed, the whole thing is cancelled and your basket stays with you.</p>
+    <h2>How to borrow</h2><ol><li>Open the <a href="/app">dashboard</a>, choose a series and press Borrow.</li><li>Enter how much BEDROCK to deposit. You'll see what you receive and the buy-back price.</li><li>Press Borrow. Your wallet asks twice: once to approve the BEDROCK and once to borrow.</li></ol>
+    <h2>How to pay it back</h2><p>Have the USDC in your wallet. Under Positions on the dashboard, press Buy back before the end date. It covers all the upside slices you hold in that series, and your BEDROCK returns in the same transaction.</p>
     <h2>If you don't pay it back</h2><p>You keep the cash and owe nothing. The baskets go to auction, and you still collect anything they make above the fixed price.</p>
     <h2>What to watch</h2><ul><li>You need a lender's offer on the board. Without one you can list the safer slice at your own price.</li><li>If the basket is worth more than the fixed price near the date, take it back yourself. Relying on the auction may pay you less.</li><li>Put the end date in your calendar. Send your wallet address to the <a href="/docs/telegram">Telegram bot</a> and it gives you a link that does this.</li></ul></>],
   ["earn", "Earning", "Using slices", "Buy the safer slice below its fixed price.", () => <>
     <p>A safer slice with a fixed price of $8 might sell for $7.75 today. If the basket is worth more than $8 at the end and buyers turn up, you collect $8.</p>
     <h2>Where the return comes from</h2><p>It is payment for two things: waiting until the date, and accepting the basket if its price falls below the fixed price.</p>
     <h2>When you lose money</h2><p>You lose if the basket is worth less at the end than you paid for the slice. A lower fixed price gives more room before that happens and usually a smaller return.</p>
-    <h2>Making an offer</h2><p>You can buy a slice that is listed, or post an offer in USDC. Your USDC sits in the desk contract until someone fills the offer or you cancel it. Cancelling is always open to you and returns whatever is left.</p></>],
+    <h2>Making an offer</h2><p>You can buy a slice that is listed, or post an offer in USDC. Your USDC sits in the desk contract until someone fills the offer or you cancel it. Cancelling is always open to you and returns whatever is left.</p>
+    <p>To cancel, open Orders on the dashboard and press Cancel.</p></>],
   ["upside", "Holding the upside", "Using slices", "Gain above the fixed price, with a loss capped at what you paid.", () => <>
     <p>An upside slice costs a fraction of the basket. It gains a dollar for every dollar the basket ends above the fixed price.</p>
     <h2>Two ways to get paid</h2><ul><li><b>Buy the basket.</b> Pay the fixed price before the date and take the BEDROCK. This is the dependable route.</li><li><b>Wait for the auction.</b> You collect the amount above the fixed price without paying anything, but the result depends on bidders.</li></ul>
@@ -72,7 +75,7 @@ const PAGES = [
     <Table head={["Hours in", "Price with a fixed price of $8"]} rows={[["0", "$64"], ["8", "$32"], ["12", "$24"], ["16", "$16"], ["24", "$8"]]} />
     <p>Buyers can take any amount at the current price. A patient buyer waits for a price they like and risks someone else buying first. That competition is what sets the final price.</p>
     <h2>Who gets what</h2><p>For each basket sold, the fixed price goes to the safer slices and the rest goes to the upside slices. Baskets left at the end go to the safer slices.</p>
-    <h2>When holders can collect</h2><p>As soon as everything is sold, or when the 24 hours are up. Slices can be collected at any later time.</p>
+    <h2>When holders can collect</h2><p>As soon as everything is sold, or when the 24 hours are up. Slices can be collected at any later time.</p><p>Under Positions on the dashboard, press Collect next to your slices. An upside slice shows the button only if the auction earned something above the fixed price.</p>
     <h2>With few bidders</h2><p>The price can drift close to the fixed price before anyone buys. The safer slice is still paid in full on every basket sold. The upside slice bears the shortfall.</p></>],
   ["contracts", "Contracts", "Reference", "Addresses and the functions you need to integrate.", ({ d }) => <>
     <Table head={["Contract", "Address"]} rows={[["Prism engine", <Addr a={d?.prism} />], ["Prism desk", <Addr a={d?.desk} />], ["BEDROCK", <Addr a={BEDROCK} />], ["USDC on Elysium", <Addr a={USDC} />]]} />
