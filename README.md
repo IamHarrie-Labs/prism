@@ -244,9 +244,3 @@ bot/            the Telegram bot
 brand/          logo studies
 docs/           architecture notes, drawings, demo script
 ```
-
-## Credit
-
-The idea of splitting a position, where others would lend against it, comes from [Vitalik Buterin's post on index assets built from options](https://ethresear.ch/t/building-index-tracking-assets-on-top-of-options-instead-of-debt/25036). split.markets has built physically settled splits for ETH. What Prism adds is support for baskets, settlement by auction, and slices that can be used inside other composites.
-
-Prism is an independent project and isn't affiliated with Montra. The code is under the [MIT License](LICENSE).
