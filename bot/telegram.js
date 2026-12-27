@@ -5,7 +5,7 @@ const MENU = [[ask("Borrow", "borrow"), ask("Series", "series"), ask("My slices"
 const secret = () => tag(`prism webhook ${process.env.TELEGRAM_BOT_TOKEN}`);
 
 const answers = {
-  start: async () => [`Hi, welcome to <b>Prism</b>.\n\nIf you own a Montra basket like BEDROCK, you can get USDC for it today and buy it back any time before the end date, at a price you know from the start.\n\nSend <code>/borrow 0.5</code> to see what a lender would pay you, or paste your wallet address and I'll show you the slices you hold.\n\nJust curious? Tap <b>Try Prism</b>. You don't need a wallet.`, MENU],
+  start: async () => [`Hi, welcome to <b>Prism</b>.\n\nIf you own a Montra basket like BEDROCK, you can get USDC for it today and buy it back any time before the end date, at a price you know from the start.\n\nAnd if you change your mind, that's fine. You keep the USDC, you owe nothing, and nobody can liquidate you. Tap <b>Borrow</b> below to see what you'd get today.`, MENU],
   series: async () => {
     const { series } = await load(), open = series.filter((s) => s.phase !== "settled");
     return open.length ? [open.slice(0, 10).map((s) => `<b>${s.title}</b>\n${s.phase === "open" ? `Ends ${s.date}` : "Closing auction is on"}\n${fmt(s.locked, s.A.decimals)} ${s.A.symbol} locked`).join("\n\n"), [...open.slice(0, 5).map((s) => [link(s.title, `${SITE}/series/${s.id}`)])]] : ["No series is open.", MENU];
