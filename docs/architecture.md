@@ -94,9 +94,9 @@ Cover uses the same contract with the tokens swapped. USDC is the locked asset a
 
 ## The site
 
-The site is static files. There is no backend and no database.
+The site is static files. It needs no server and no database. The Telegram bot in [`bot`](../bot) runs beside it as a few small functions. It reads Elysium the same way, stores nothing and has no key that could sign a transaction.
 
-- Prism's state comes from Elysium over its public RPC, batched with multicall.
+- Prism's state comes from Elysium over a public RPC, batched with multicall. If the first node doesn't answer, the site asks a second one.
 - The BEDROCK price and its chart come from Montra's public API. If that is down, the slices still work and the dollar figures are missing.
 - Each write is simulated before the wallet is asked to sign, so most mistakes show up as a message on the page and cost no gas.
 - Wallets are found with EIP-6963, so someone with two installed can choose.

@@ -1,0 +1,6 @@
+# Solidity records a hash of its source, so line endings have to be the same everywhere for `npm run verify` to match.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

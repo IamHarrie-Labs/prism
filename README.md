@@ -11,7 +11,7 @@
   <a href="https://prismslices.xyz"><img alt="Live app" src="https://img.shields.io/badge/live%20app-prismslices.xyz-0c0f14?style=flat-square"></a>
   <img alt="Elysium, chain 99901" src="https://img.shields.io/badge/Elysium-chain%2099901-2c5fe0?style=flat-square">
   <img alt="Solidity 0.8.28" src="https://img.shields.io/badge/Solidity-0.8.28-363636?style=flat-square&logo=solidity">
-  <img alt="15 tests" src="https://img.shields.io/badge/tests-15%20passing-0c6b45?style=flat-square">
+  <img alt="22 tests" src="https://img.shields.io/badge/tests-22%20passing-0c6b45?style=flat-square">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-5a5a5a?style=flat-square"></a>
 </p>
 
@@ -208,8 +208,8 @@ npm run dev:local
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Contract tests on a local chain |
-| `npm run test:fork` | The full loop on a copy of Elysium, with Montra's real contracts |
+| `npm test` | Contract tests on a local chain, in about a minute |
+| `npm run test:fork` | The full loop on a copy of Elysium, with Montra's real contracts, in about two minutes |
 | `npm run test:bot` | The Telegram bot on live data, with a stand-in for Telegram |
 | `npm run verify` | Compares the live contracts with this repo |
 | `npm run build` | Builds the site into `web/dist` |
@@ -218,7 +218,7 @@ To deploy your own copy, run `node scripts/cost.mjs` for a gas estimate, open `/
 
 ## What the tests tell us
 
-There are 14 contract tests, and one longer test that runs against a copy of Elysium.
+There are 14 contract tests, one longer test that runs against a copy of Elysium, and seven for the Telegram bot.
 
 - The contract tests cover each step of a series, borrowing, crash cover, three layers of slices, partly filled offers, and calls made at the wrong stage. They also include two hostile tokens: one that takes a fee on every transfer, and one that calls back into Prism during a transfer.
 - One test makes 140 random moves, checks after each that the series is fully backed, and then pays everybody.

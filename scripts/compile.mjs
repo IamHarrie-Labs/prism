@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import solc from "solc";
 
-const sources = Object.fromEntries(readdirSync("contracts").map((f) => [`contracts/${f}`, { content: readFileSync(`contracts/${f}`, "utf8") }]));
+const sources = Object.fromEntries(readdirSync("contracts").map((f) => [`contracts/${f}`, { content: readFileSync(`contracts/${f}`, "utf8").replaceAll("\r\n", "\n") }]));
 const input = {
   language: "Solidity",
   sources,

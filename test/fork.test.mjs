@@ -13,7 +13,7 @@ const factoryAbi = parseAbi(["function create(string name, string symbol, addres
 const compositeAbi = [...erc20Abi, ...parseAbi(["function redeem(uint256 shares, address to, uint256 skipMask, uint256[] minOut) returns (uint256[])", "function assets() view returns (address[])", "function previewRedeem(uint256) view returns (uint256[])"])];
 const api = async (p) => (await fetch(`https://api.montramarkets.xyz/api${p}`)).json();
 
-test("the whole loop on real Montra contracts", { timeout: 110_000 }, async () => {
+test("the whole loop on real Montra contracts", { timeout: 300_000 }, async () => {
   const k = await boot("fork"), [, A, B, C] = k.accounts;
   const reg = k.at(parseAbi(["function get(bytes32) view returns (address)"]), REGISTRY);
   const [factoryAddr, zapAddr] = await Promise.all(["compositeFactory", "compositeZap"].map((n) => reg.read("get", stringToHex(n, { size: 32 }))));
