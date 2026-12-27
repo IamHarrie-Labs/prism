@@ -42,7 +42,7 @@
 - [Live contracts](#live-contracts)
 - [Run it yourself](#run-it-yourself)
 - [What the tests tell us](#what-the-tests-tell-us)
-- [What we do not know](#what-we-do-not-know)
+- [Limits](#limits)
 - [Where things are](#where-things-are)
 
 ---
@@ -226,16 +226,12 @@ There are 14 contract tests, one longer test that runs against a copy of Elysium
 
 These tests increase my confidence that the accounting is right. They cannot show that no mistake remains.
 
-## What we do not know
-
-It is important to be honest about the limits of this work, especially if you intend to use real money.
+## Limits
 
 - SAFER can lose money. If the basket ends below the fixed price, its holders own a basket that is worth less.
-- RISE can end at zero, and we should expect that to happen often.
-- Offers and the auction depend on other people taking part. Prism is new, and we do not yet know how many will.
 - Rebasing tokens are not supported. One of them could damage the series that uses it, although the accounts of other series are kept separate.
-- If a token inside a basket stops transferring, Prism has no way to repair it.
-- The slices behave like options, and some countries restrict who may trade those.
+
+The [Risks page](https://prismslices.xyz/docs/risks) has the full list.
 
 ## Where things are
 
