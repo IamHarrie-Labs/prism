@@ -97,14 +97,11 @@ const PAGES = [
     <h2>Tokens that work</h2><p>Any ERC-20 that moves exactly the amount sent. Tokens that charge a fee on transfer are refused. Tokens whose balances change by themselves are not supported and can damage a series that uses them.</p></>],
   ["fees", "Fees", "Reference", "What you pay, and to whom.", () => <Table head={["Cost", "Amount", "Paid to"]} rows={[["Splitting, rejoining, buying, collecting", "No Prism fee", "Nobody"], ["Posting, filling or cancelling an offer", "No Prism fee", "Nobody"], ["Network gas", "Usually a fraction of a cent, in HYPE", "Elysium"], ["Buying or selling BEDROCK", "Montra's trading costs", "Montra and its pools"]]} />],
   ["risks", "Risks", "Reference", "Read this before you use real money.", () => <>
-    <h2>The contracts are unaudited</h2><p>Automated tests pass, but no outside firm has reviewed the code. A bug could lose everything locked in a series. Use amounts you can afford to lose.</p>
-    <h2>The safer slice can lose value</h2><p>If the basket ends below the fixed price, the safer slice receives the basket. If the basket goes to zero, so does the slice.</p>
-    <h2>The upside slice can expire at zero</h2><p>This is a normal outcome whenever the basket ends at or below the fixed price.</p>
-    <h2>There may be nobody to trade with</h2><p>Prism is new. Offers may be thin or missing, and the closing auction may have one bidder or none. Buying the basket before the date avoids depending on the auction.</p>
-    <h2>The tokens inside a basket</h2><p>BEDROCK holds other tokens. If one of them stops moving or loses its backing, BEDROCK is affected and Prism can't repair it.</p>
-    <h2>The network</h2><p>Elysium is new. Its operators may pause, change or reset it. Moving HYPE out through its own bridge takes about a day.</p>
-    <h2>Series opened by strangers</h2><p>Anyone can open a series with any token. Check the token address under More details before you split.</p>
-    <h2>Rules where you live</h2><p>The slices behave like options. Some countries restrict who may trade them, and you are responsible for knowing whether that includes you.</p></>],
+    <h2>Not audited</h2><p>Tests pass, but no outside firm has checked the code. A bug could lose everything in a series, so use amounts you can afford to lose.</p>
+    <h2>Either slice can lose money</h2><p>If the basket ends below the fixed price, the safer slice gets a basket worth less, and the upside slice gets nothing.</p>
+    <h2>There may be nobody to trade with</h2><p>Prism is new. Offers can run out, and the closing auction may have few bidders or none.</p>
+    <h2>Anyone can open a series</h2><p>Check the token address under Series details before you split. Tokens whose balances change by themselves can damage a series.</p>
+    <h2>Prism depends on others</h2><p>If Elysium or a token inside the basket fails, Prism can't repair it.</p></>],
   ["faq", "FAQ", "Reference", "Short answers to common questions.", () => <>{[...FAQ, ["Can I sell a slice before the date?", "Yes, to anyone. Earn and Upside on the dashboard have a board where you can fill an offer or post your own."], ["What if I forget to collect?", "Nothing expires after settlement. Your share waits in the contract."], ["Can someone change a series after I join?", "No. No one has that ability, including the people who built Prism."]].map(([q, a]) => <section key={q}><h2>{q}</h2><p>{a}</p></section>)}</>],
 ];
 export const docTitle = (slug) => (PAGES.find(([s]) => s === (slug ?? "overview")) ?? [0, "Docs"])[1];
