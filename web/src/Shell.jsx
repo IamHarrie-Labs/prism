@@ -31,6 +31,7 @@ export function Shell({ page, arg, account, deployment, onSignOut, children }) {
       </nav>
       {!right && <div className="wrap"><p className="note net" role="alert">{bad ?? `Your wallet is on another network.`}<button type="button" onClick={fix}>Switch to {chain.name}</button></p></div>}
       {children}
+      {["app", "series", "new"].includes(page) && <a className="tg" href="https://t.me/Prismslices_bot" target="_blank" rel="noreferrer" aria-label="Check your loan on Telegram"><Icon name="telegram" size={22} /><span aria-hidden="true">Check your loan on Telegram</span></a>}
       <Profile open={open} onClose={() => setOpen(false)} account={account} deployment={deployment} right={right} fix={fix} bad={bad} onSignOut={onSignOut} />
     </div>
   );

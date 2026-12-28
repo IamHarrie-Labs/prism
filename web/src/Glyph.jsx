@@ -8,6 +8,7 @@ const PATHS = {
   user: <><circle cx="10" cy="7" r="3.500" /><path d="M3.500 17c.6-3.300 3.200-5 6.500-5s5.900 1.700 6.500 5" /></>, signout: <><path d="M8 3.500H5a1.500 1.500 0 0 0-1.500 1.500v10A1.500 1.500 0 0 0 5 16.500h3" /><path d="M8.500 10h8M13.500 7l3 3-3 3" /></>,
   globe: <><circle cx="10" cy="10" r="7" /><path d="M3 10h14M10 3c2.300 2 3.300 4.300 3.300 7s-1 5-3.300 7c-2.300-2-3.300-4.300-3.300-7S7.700 5 10 3Z" /></>, code: <path d="m7 6-4 4 4 4M13 6l4 4-4 4" />, help: <><circle cx="10" cy="10" r="7" /><path d="M8 8.200a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300M10 13.700v.1" /></>,
   copy: <><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></>, close: <path d="m5 5 10 10M15 5 5 15" />, back: <path d="M12.500 4.500 7 10l5.500 5.500" />, down: <path d="M10 4v12M5 11l5 5 5-5" />,
+  telegram: <><path d="M17 3.500 2.800 9l4.700 1.900L15 5.800l-5.800 6.200 5.300 4Z" /><path d="M7.500 10.900V16l2.300-2.900" /></>,
   plus: <path d="M10 4v12M4 10h12" />, out: <path d="M7 5h8v8M15 5 5 15" />, clock: <><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.500 2" /></>,
 };
 export const Icon = ({ name, size = 18 }) => <svg className="icon" viewBox="0 0 20 20" width={size} height={size} aria-hidden="true">{PATHS[name]}</svg>;
